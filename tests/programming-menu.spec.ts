@@ -1,0 +1,54 @@
+import { test, expect, publicPath } from "./fixtures";
+
+test("ecosystem menu keyboard, dismissal, selection and viewport placement", async ({ page }) => {
+  await page.goto(publicPath("/playground"));
+  const trigger = page.getByRole("button", { name: /^Technology:/ });
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  const python = page.getByRole("menuitemradio", { name: "Python Python 3.12", exact: true });
+  const cpp = page.getByRole("menuitemradio", { name: "C++ C++20", exact: true });
+  await expect(python).toBeFocused();
+  await expect(python).toHaveAttribute("aria-checked", "true");
+  await page.keyboard.press("ArrowDown");
+  await expect(cpp).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await page.keyboard.press("Space");
+  await page.keyboard.press("End");
+  await expect(page.getByRole("menuitemradio", { name: "CSS Modern CSS", exact: true })).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByRole("menuitemradio", { name: "HTML Living Standard", exact: true })).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByRole("menuitemradio", { name: "C# .NET 10", exact: true })).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByRole("menuitemradio", { name: "JavaScript ES2024", exact: true })).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(cpp).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/cpp\/playground$/);
+  await expect(trigger).toHaveText("C++");
+  await expect(trigger).toBeFocused();
+  await page.reload();
+  await expect(trigger).toHaveText("C++");
+  await trigger.click();
+  await expect(cpp).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator('.primary-nav a').first()).toBeFocused();
+  for (const width of [360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await trigger.click();
+    const menu = page.getByRole("menu", { name: "Technology", exact: true });
+    await expect(menu).toBeVisible();
+    const box = (await menu.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.getByRole("textbox", { name: "C++ code", exact: true }).click();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await trigger.click();
+  await expect(page.getByRole("menu")).toHaveCSS("transition-duration", "0s");
+});

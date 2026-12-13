@@ -1,0 +1,182 @@
+[
+  {
+    "technology": "python",
+    "id": "python:dict:dictionary-basics",
+    "route": "/lessons/dictionaries",
+    "solution": "profile = {'name': 'Ada'}\nprint(profile.get('nickname', 'Guest'))\nprint('nickname' in profile)",
+    "alternative": "profile = {'name': 'Ada'}\nprint(profile['nickname'] if 'nickname' in profile else 'Guest')\nprint('nickname' in profile)",
+    "incorrect": "profile = {'name':'Ada','nickname':'Guest'}\nprint('Guest')\nprint(False)",
+    "kind": "behavior"
+  },
+  {
+    "technology": "python",
+    "id": "python:modules:structured-data",
+    "route": "/lessons/json-and-collections",
+    "solution": "import json\norder = {'item': 'tea'}\norder['quantity'] = 3\nprint(json.dumps(order, sort_keys=True))",
+    "alternative": "import json\norder = dict(item='tea')\norder.update(quantity=3)\nprint(json.dumps(order, sort_keys=True))",
+    "incorrect": "order={'item':'tea','quantity':'3'}\nprint('{\"item\": \"tea\", \"quantity\": 3}')",
+    "kind": "behavior"
+  },
+  {
+    "technology": "python",
+    "id": "python:advanced:closures-decorators",
+    "route": "/lessons/closures-and-decorators",
+    "solution": "def offset(amount):\n    def apply(value):\n        return value + amount\n    return apply\nprint(offset(10)(5))",
+    "alternative": "from functools import partial\nfrom operator import add\ndef offset(amount):\n    return partial(add, amount)\nprint(offset(10)(5))",
+    "incorrect": "def offset(amount):\n    return lambda value: 15\nprint(15)",
+    "kind": "behavior"
+  },
+  {
+    "technology": "python",
+    "id": "python:modules:math-random",
+    "route": "/lessons/math-and-random",
+    "solution": "import math\ndef close_total(a, b, target):\n    return math.isclose(a + b, target)\nprint(close_total(0.1, 0.2, 0.3))",
+    "alternative": "import math\ndef close_total(a,b,target):\n    actual = sum((a,b))\n    return math.isclose(target, actual, rel_tol=1e-9, abs_tol=0)\nprint(close_total(0.1,0.2,0.3))",
+    "incorrect": "def close_total(a,b,target):\n    return True\nprint(True)",
+    "kind": "behavior"
+  },
+  {
+    "technology": "python",
+    "id": "python:modules:dates-iteration",
+    "route": "/lessons/dates-and-iteration-tools",
+    "solution": "from datetime import date, timedelta\ndef next_day(iso):\n    return (date.fromisoformat(iso) + timedelta(days=1)).isoformat()\nprint(next_day('2024-02-28'))",
+    "alternative": "from datetime import date\ndef next_day(iso):\n    start = date.fromisoformat(iso)\n    return date.fromordinal(start.toordinal()+1).isoformat()\nprint(next_day('2024-02-28'))",
+    "incorrect": "def next_day(iso):\n    return '2024-02-29'\nprint(next_day('2024-02-28'))",
+    "kind": "behavior"
+  },
+  {
+    "technology": "python",
+    "id": "python:exceptions:raising",
+    "route": "/lessons/raising-errors",
+    "solution": "def total_price(count):\n    if count <= 0:\n        raise ValueError('Count must be positive')\n    return count * 5\nprint(total_price(3))",
+    "alternative": "def total_price(count):\n    if count > 0:\n        return 5 * count\n    raise ValueError('quantity')\nprint(total_price(3))",
+    "incorrect": "def total_price(count):\n    return count*5\nprint(total_price(3))",
+    "kind": "behavior"
+  },
+  {
+    "technology": "cpp",
+    "id": "cpp:io:words-and-lines",
+    "route": "/cpp/lessons/words-and-lines",
+    "solution": "#include <iostream>\n#include <string>\nint main() {\n    std::string city;\n    std::getline(std::cin, city);\n    std::cout << city;\n    return 0;\n}",
+    "alternative": "#include <iostream>\n#include <string>\nint main(){std::string line;char c;while(std::cin.get(c) && c!='\\n')line+=c;std::cout<<line;}",
+    "incorrect": "#include <iostream>\nint main(){std::cout<<\"wrong\";}",
+    "kind": "stdin"
+  },
+  {
+    "technology": "cpp",
+    "id": "cpp:io:input-recovery",
+    "route": "/cpp/lessons/input-recovery",
+    "solution": "#include <iostream>\nint main() {\n    int n{}, total{};\n    while (std::cin >> n) { total += n; }\n    std::cout << total;\n    return 0;\n}",
+    "alternative": "#include <iostream>\n#include <iterator>\n#include <numeric>\nint main(){std::cout<<std::accumulate(std::istream_iterator<int>(std::cin),std::istream_iterator<int>(),0);}",
+    "incorrect": "#include <iostream>\nint main(){std::cout<<\"wrong\";}",
+    "kind": "stdin"
+  },
+  {
+    "technology": "cpp",
+    "id": "cpp:io:mixed-input",
+    "route": "/cpp/lessons/mixed-input",
+    "solution": "#include <iostream>\n#include <string>\nint main() {\n    int count{};\n    std::string name;\n    std::cin >> count;\n    std::getline(std::cin >> std::ws, name);\n    std::cout << count << \": \" << name;\n    return 0;\n}",
+    "alternative": "#include <iostream>\n#include <string>\nint main(){int n;std::string label;std::cin>>n;std::cin>>std::ws;std::getline(std::cin,label);std::cout<<n<<\": \";std::cout<<label;}",
+    "incorrect": "#include <iostream>\nint main(){std::cout<<\"wrong\";}",
+    "kind": "stdin"
+  },
+  {
+    "technology": "javascript",
+    "id": "javascript:programming:first-output",
+    "route": "/javascript/lessons/first-output",
+    "solution": "console.log(\"I can code!\");",
+    "alternative": "console.log(['I', 'can', 'code!'].join(' '));",
+    "incorrect": "console.log(\"wrong\");",
+    "kind": "output"
+  },
+  {
+    "technology": "javascript",
+    "id": "javascript:programming:javascript-and-hosts",
+    "route": "/javascript/lessons/javascript-and-hosts",
+    "solution": "console.log(4 + 5);",
+    "alternative": "const values=[4,5];console.log(values.reduce((a,b)=>a+b,0));",
+    "incorrect": "console.log(\"wrong\");",
+    "kind": "output"
+  },
+  {
+    "technology": "javascript",
+    "id": "javascript:functions:parameters-and-defaults",
+    "route": "/javascript/lessons/parameters-and-defaults",
+    "solution": "function multiply(value, factor = 2) { return value * factor; }\nconsole.log(multiply(6));",
+    "alternative": "function multiply(n,f){if(f===undefined) f=2;return n*f;}\nconsole.log(multiply(6));",
+    "incorrect": "function multiply(n,f){return 12;}console.log(12);",
+    "kind": "behavior"
+  },
+  {
+    "technology": "javascript",
+    "id": "javascript:functions:closures",
+    "route": "/javascript/lessons/closures",
+    "solution": "function makeCounter() { let n = 0; return () => ++n; }\nconst a = makeCounter();\nconst b = makeCounter();\nconsole.log(a(), a(), b());",
+    "alternative": "function makeCounter(){const state={value:0};return function(){state.value+=1;return state.value;};}\nconst a=makeCounter(),b=makeCounter();console.log(a(),a(),b());",
+    "incorrect": "function makeCounter(){return ()=>1;}console.log('1 2 1');",
+    "kind": "behavior"
+  },
+  {
+    "technology": "javascript",
+    "id": "javascript:functions:callbacks-and-higher-order",
+    "route": "/javascript/lessons/callbacks-and-higher-order",
+    "solution": "function applyTwice(fn, n) { return fn(fn(n)); }\nconsole.log(applyTwice(n => n * 2, 3));",
+    "alternative": "const applyTwice=(operation,value)=>[operation,operation].reduce((result,fn)=>fn(result),value);console.log(applyTwice(n=>n*2,3));",
+    "incorrect": "function applyTwice(fn,n){return 12;}console.log(12);",
+    "kind": "behavior"
+  },
+  {
+    "technology": "javascript",
+    "id": "javascript:foundations:primitive-types",
+    "route": "/javascript/lessons/primitive-types",
+    "solution": "const quantity = 7;\nconst label = '7';\nconsole.log(typeof quantity);\nconsole.log(typeof label);\nconsole.log(quantity === label);",
+    "alternative": "let quantity=Number('7');let label=String(7);console.log(typeof quantity);console.log(typeof label);console.log(Object.is(quantity,label));",
+    "incorrect": "const quantity='7',label=7;console.log('number\\nstring\\nfalse');",
+    "kind": "behavior"
+  },
+  {
+    "technology": "javascript",
+    "id": "javascript:foundations:basic-operators",
+    "route": "/javascript/lessons/basic-operators",
+    "solution": "const adults = 2, children = 3, groups = 4;\nconst total = (adults + children) * groups;\nconsole.log(total);\nconsole.log(total % 6);",
+    "alternative": "const adults=2,children=3,groups=4;const total=groups*(children+adults);console.log(total);console.log(total%6);",
+    "incorrect": "const adults=2,children=3,groups=4,total=14;console.log('20\\n2');",
+    "kind": "behavior"
+  },
+  {
+    "technology": "csharp",
+    "id": "csharp:programming:first-output",
+    "route": "/csharp/lessons/first-output",
+    "solution": "Console.WriteLine(\"I can code!\");",
+    "alternative": "System.Console.Write(\"I can code!\\n\");",
+    "incorrect": "Console.WriteLine(\"wrong\");",
+    "kind": "output"
+  },
+  {
+    "technology": "csharp",
+    "id": "csharp:programming:csharp-and-dotnet",
+    "route": "/csharp/lessons/csharp-and-dotnet",
+    "solution": "Console.WriteLine(8 + 3);",
+    "alternative": "int[] values=[8,3];Console.WriteLine(values[0]+values[1]);",
+    "incorrect": "Console.WriteLine(\"wrong\");",
+    "kind": "output"
+  },
+  {
+    "technology": "csharp",
+    "id": "csharp:io:console-input",
+    "route": "/csharp/lessons/console-input",
+    "solution": "var name = Console.ReadLine() ?? \"guest\";\nConsole.WriteLine($\"Hello {name}\");",
+    "alternative": "string? value=System.Console.ReadLine();System.Console.Write(\"Hello \" + (value ?? \"guest\"));",
+    "incorrect": "Console.WriteLine(\"wrong\");",
+    "kind": "stdin"
+  },
+  {
+    "technology": "csharp",
+    "id": "csharp:async:async-design",
+    "route": "/csharp/lessons/async-design",
+    "solution": "static async Task<string> Label(Func<Task<int>> read) => $\"Total: {await read()}\";\nConsole.WriteLine(await Label(() => Task.FromResult(8)));",
+    "alternative": "static async Task<string> Label(Func<Task<int>> source){int value=await source();return string.Concat(\"Total: \",value);}\nConsole.WriteLine(await Label(()=>Task.FromResult(8)));",
+    "incorrect": "static Task<string> Label(Func<Task<int>> read) => Task.FromResult(\"Total: 8\");Console.WriteLine(\"Total: 8\");",
+    "kind": "behavior"
+  }
+]

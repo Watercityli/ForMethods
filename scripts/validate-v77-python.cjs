@@ -1,0 +1,6 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Focused execution in the existing Pyodide distribution. */
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+(async()=>{const programs=JSON.parse(fs.readFileSync('test-results/v7.7/programs.json')).python,{loadPyodide}=require('pyodide'),python=await loadPyodide({indexURL:path.resolve('node_modules/pyodide')+path.sep}),report={version:python.runPython('import sys; sys.version.split()[0]'),records:[],failures:[]};let output=[];python.setStdout({batched:line=>output.push(line)});
+for(const p of programs){output=[];const globals=python.toPy({__name__:'__main__'});try{if(p.starter)python.runPython(`import ast\nast.parse(${JSON.stringify(p.starter)})`);await python.runPythonAsync(p.code,{globals});const actual=output.join('\n').trimEnd();assert.equal(actual,p.expected.trimEnd(),p.id);report.records.push({id:p.id,stdout:actual,passed:true});}catch(e){report.failures.push({id:p.id,error:e.message});console.error(p.id,e.message);}finally{globals.destroy();}}
+report.passed=!report.failures.length;fs.writeFileSync('test-results/v7.7/python-runtime.json',JSON.stringify(report,null,2));console.log({version:report.version,programs:programs.length,failures:report.failures});if(!report.passed)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1});

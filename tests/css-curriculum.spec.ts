@@ -1,0 +1,62 @@
+import {test,expect,type Page,type BrowserContext} from '@playwright/test';
+import {CSS_LESSONS} from '../src/curriculum/lessons/css';
+import {CSS_ENTRIES} from '../src/data/web/css';
+import {loadCurriculum} from '../src/curriculum/registry';
+import {publicPath} from '../src/lib/base-path';
+async function seed(context:BrowserContext){await context.addInitScript(()=>{if(window!==window.top)return;if(!localStorage.getItem('formethods:v2')){localStorage.setItem('theme','dark');localStorage.setItem('formethods:v2',JSON.stringify({locale:'en',programmingLanguage:'css',learned:['css:box:padding','css:box:padding','list-append','html:document:html'],saved:['css:box:padding','list-append'],recent:['css:box:padding']}));}});}
+function monitor(page:Page){const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});return errors;}
+const lesson=(slug:string)=>CSS_LESSONS.find(l=>l.slug===slug)!;
+const source=(page:Page)=>page.locator('.editor-panel textarea').first();
+const htmlSource=(page:Page)=>page.locator('.editor-panel textarea').nth(1);
+async function pane(page:Page,name:'html'|'css'|'preview'){await page.locator(`.web-pane-tabs [data-pane="${name}"]`).click();}
+
+test('CSS timeline, search, 57 legacy URLs and unique technology-scoped progress',async({page,context,baseURL},info)=>{
+ test.setTimeout(120000);await seed(context);const errors=monitor(page),data=await loadCurriculum('css');
+ await page.goto(baseURL+'/css/learn');await page.locator('.curriculum-track-pill[data-track="all"]').click();await expect(page.locator('.progress-panel progress')).toHaveAttribute('max','144');await expect(page.locator('.progress-panel progress')).toHaveAttribute('value','1');
+ expect(await page.locator('.learning-step').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-topic-id')))).toEqual(data.topics.map(t=>t.id));await expect(page.locator('.learning-section summary strong')).toHaveText(data.chapters.map(c=>c.title.en));
+ await page.goto(baseURL+'/css/box/padding');await expect(page.locator('.save-button')).toHaveAttribute('aria-pressed','true');await expect(page.locator('.completion-panel button')).toHaveAttribute('aria-pressed','true');
+ const item=data.topics.find(t=>t.slug==='first-rule')!,position=data.topics.indexOf(item);await page.goto(baseURL+item.href);await page.locator('.save-button').click();await page.locator('.completion-panel button').click();await expect(page.locator('.curriculum-completion-track')).toHaveAttribute('value','2');await expect(page.locator('.lesson-navigation a').first()).toHaveAttribute('href',publicPath(data.topics[position-1].href));await expect(page.locator('.lesson-navigation a').last()).toHaveAttribute('href',publicPath(data.topics[position+1].href));
+ await page.reload();await expect(page.locator('.completion-panel button')).toHaveAttribute('aria-pressed','true');const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('formethods:v2')!));expect(state.learned).toEqual(expect.arrayContaining(['css:box:padding',item.id,'list-append','html:document:html']));expect(state.saved).toEqual(expect.arrayContaining(['css:box:padding',item.id,'list-append']));expect(state.recent[0]).toBe(item.id);
+ await page.goto(baseURL+'/css');await expect(page.locator('.recent-section')).toContainText(item.title.en);
+ await page.goto(baseURL+'/css/explore');await expect(page.locator('.method-card')).toHaveCount(144);await page.goto(baseURL+'/css/explore?category=foundations');await expect(page.locator('.method-card')).toHaveCount(data.topics.filter(t=>t.category==='foundations').length);
+ const referenceURLs=new Set(CSS_ENTRIES.map(e=>publicPath(`/css/${e.category}/${e.slug}`)));
+ for(const [q,top] of [['grid','/css/grid/grid'],['padding','/css/box/padding'],['@media','/css/responsive/at-media'],[':has()','/css/modern/has']] as const){await page.goto(baseURL+'/css/explore?q='+encodeURIComponent(q));const links=await page.locator('.method-card').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')!));expect(links[0],q).toBe(publicPath(top));expect(links.some(href=>referenceURLs.has(href)),q).toBe(true);}
+ await page.goto(baseURL+'/css/explore?q=first%20declaration');await expect(page.locator(`.method-card[href="${publicPath(item.href)}"]`)).toBeVisible();
+ for(const entry of CSS_ENTRIES)expect((await context.request.get(baseURL+`/css/${entry.category}/${entry.slug}`)).status(),entry.id).toBe(200);
+ await page.goto(baseURL+'/html/learn');await page.locator('.curriculum-track-pill[data-track="all"]').click();await expect(page.locator('.progress-panel progress')).toHaveAttribute('max','139');await expect(page.locator('.progress-panel progress')).toHaveAttribute('value','1');await page.goto(baseURL+'/javascript/array/map');await expect(page.locator('h1')).toBeVisible();
+ await info.attach('CSS compatibility',{body:JSON.stringify({legacyURLs:57,topics:144,chapters:17,categories:18,uniqueCompleted:2,htmlCompleted:1}),contentType:'application/json'});expect(errors).toEqual([]);
+});
+
+test('CSS uses the shared compact lesson workspace in EN dark desktop and TR light mobile',async({page,context,baseURL},info)=>{
+ test.setTimeout(180000);await seed(context);const errors=monitor(page);
+ const slugs=['first-rule','class-id-targets','specificity-ties','color-models','type-rhythm','borderbox-sizing','sticky-fixed','flex-axes','grid-tracks','media-mobile-first','container-size','keyframes-timing','focus-forced-colors','subgrid-patterns','scope-style-queries','final-project'];
+ for(const locale of ['en','tr'] as const){await page.setViewportSize(locale==='en'?{width:1440,height:1000}:{width:390,height:844});
+  if(locale==='tr'){await page.locator('.language-trigger').click();await page.getByRole('menuitemradio',{name:'TR Türkçe'}).click();await page.locator('.theme-toggle').click();}
+  for(const slug of slugs){const item=lesson(slug);expect((await page.goto(baseURL+`/css/lessons/${slug}`))?.status()).toBe(200);await expect(page.locator('.curriculum-lesson h1')).toHaveText(item.title[locale]);await expect(page.locator('.lesson-explanation-toggle')).toHaveAttribute('aria-expanded','false');await expect(page.locator('.example-tabs button')).toHaveCount(item.examples.length);await expect(source(page)).toHaveValue(item.examples[0].css!);await expect(htmlSource(page)).toHaveValue(item.examples[0].html!);
+   await expect(page.locator('.web-playground')).toHaveCount(1);await expect(page.locator('iframe')).toHaveCount(1);await expect(page.locator('iframe')).toHaveAttribute('sandbox','');await expect(page.locator('.example-reference')).toHaveCount(0);
+   const geometry=await page.locator('.practice-layout').evaluate(n=>{const a=n.querySelector('.lesson-learning-panel')!.getBoundingClientRect(),b=n.querySelector('.editor-panel')!.getBoundingClientRect();return{ratio:a.width/b.width,stacked:a.bottom<=b.top,overflow:document.documentElement.scrollWidth>innerWidth+1};});expect(geometry.overflow,slug).toBe(false);if(locale==='en')expect(geometry.ratio).toBeCloseTo(2/3,1);else expect(geometry.stacked,slug).toBe(true);
+   if(['first-rule','flex-axes','scope-style-queries'].includes(slug)){await pane(page,'preview');await expect(page.frameLocator('iframe').locator('body')).toHaveText(/\S/);await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:info.outputPath(`${slug}-${locale}.png`),fullPage:true});}
+  }
+  await expect(page.locator('html')).toHaveAttribute('lang',locale);await expect(page.locator('.theme-toggle')).toHaveAttribute('data-theme',locale==='en'?'dark':'light');
+ }
+ expect(errors).toEqual([]);
+});
+
+test('CSS paired example/practice context, edits, copy, reset and standalone sample stay synchronized',async({page,context,baseURL})=>{
+ await seed(context);const errors=monitor(page),item=lesson('grid-alignment');await page.setViewportSize({width:390,height:844});await page.goto(baseURL+'/css/lessons/grid-alignment');
+ await page.locator('.example-tabs button').nth(1).click();await expect(source(page)).toHaveValue(item.examples[1].css!);await expect(source(page)).toBeFocused();await pane(page,'preview');await expect(page.frameLocator('iframe').locator('.item')).toHaveCount(2);
+ await page.locator('.lesson-practice > .challenge > button').click();await expect(source(page)).toHaveValue(item.practice!.code);await expect(htmlSource(page)).toHaveValue(item.practice!.html!);await expect(source(page)).toBeFocused();
+ await page.locator('.lesson-practice details summary').first().click();await page.locator('.lesson-practice details summary').last().click();await expect(page.locator('.lesson-practice details pre')).toHaveText(item.practice!.solution);
+ await source(page).fill(item.practice!.solution);await pane(page,'preview');await expect(page.frameLocator('iframe').locator('.item')).toHaveCount(1);await expect(page.frameLocator('iframe').locator('.demo')).toHaveCSS('place-items','center');
+ await pane(page,'html');await htmlSource(page).fill('<div class="demo"><div class="item">A paired edit</div></div>');await pane(page,'css');await source(page).fill('.demo { display: grid; place-items: center; color: navy; }');await pane(page,'preview');await expect(page.frameLocator('iframe').locator('.item')).toHaveText('A paired edit');await expect(page.frameLocator('iframe').locator('.item')).toHaveCSS('color','rgb(0, 0, 128)');
+ await page.locator('.web-playground .sandbox-toolbar').getByRole('button',{name:'Copy',exact:true}).click();await expect(page.locator('.web-copy-control')).toHaveAttribute('data-state','copied');await page.locator('.web-playground .sandbox-toolbar').getByRole('button',{name:'Reset',exact:true}).click();await pane(page,'css');await expect(source(page)).toHaveValue(item.practice!.code);await expect(htmlSource(page)).toHaveValue(item.practice!.html!);
+ await page.locator('.example-tabs button').nth(1).click();await page.locator('.lesson-example-actions a').click();await expect(page.locator('.web-playground textarea').first()).toHaveValue(item.examples[1].css!);await expect(page.locator('.web-playground textarea').nth(1)).toHaveValue(item.examples[1].html!);await pane(page,'preview');await expect(page.frameLocator('iframe').locator('.item')).toHaveCount(2);await expect(page.frameLocator('iframe').locator('.demo')).toHaveCSS('place-items','start');expect(errors).toEqual([]);
+});
+
+test('CSS renders a real declaration, layout change and truthful host-only examples without weakening isolation',async({page,context,baseURL})=>{
+ await seed(context);const errors=monitor(page);await page.goto(baseURL+'/css/lessons/first-rule');await pane(page,'preview');await expect(page.frameLocator('iframe').locator('h1')).toHaveCSS('color','rgb(46, 139, 87)');
+ await pane(page,'css');await source(page).fill('h1 { color: navy; font-size: 24px; }');await pane(page,'preview');await expect(page.frameLocator('iframe').locator('h1')).toHaveCSS('font-size','24px');await expect(page.frameLocator('iframe').locator('h1')).toHaveCSS('color','rgb(0, 0, 128)');
+ await page.goto(baseURL+'/css/lessons/flex-axes');await pane(page,'preview');await expect(page.frameLocator('iframe').locator('.demo')).toHaveCSS('flex-direction','row');await pane(page,'css');await source(page).fill('.demo { display: flex; flex-direction: column; }');await pane(page,'preview');await expect(page.frameLocator('iframe').locator('.demo')).toHaveCSS('flex-direction','column');
+ for(const [slug,index]of [['stylesheet-locations',1],['font-stacks-loading',1],['scroll-view-transitions',1],['debugging-performance',2]] as const){await page.goto(baseURL+`/css/lessons/${slug}`);await page.locator('.example-tabs button').nth(index).click();await expect(page.locator('.editor-panel [role="status"]')).toContainText('Read-only');await expect(page.locator('iframe')).toHaveCount(0);await expect(page.locator('.lesson-example-actions')).toHaveCount(0);}
+ await page.goto(baseURL+'/css/lessons/form-interface');await pane(page,'preview');await page.frameLocator('iframe').locator('label[for="name"]').click();await expect(page.frameLocator('iframe').locator('#name')).toBeFocused();await expect(page.locator('iframe')).toHaveAttribute('sandbox','');await expect(page.locator('iframe')).toHaveAttribute('referrerpolicy','no-referrer');expect(await page.locator('iframe').evaluate(n=>(n as HTMLIFrameElement).contentDocument)).toBeNull();expect(errors).toEqual([]);
+});

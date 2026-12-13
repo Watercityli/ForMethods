@@ -1,0 +1,14 @@
+{
+ "python:dict:dictionary-basics":"profile = {'name':'Ada','nickname':'Guest'}\nprint('Guest')\nprint(False)",
+ "python:modules:structured-data":"order={'item':'tea','quantity':'3'}\nprint('{\"item\": \"tea\", \"quantity\": 3}')",
+ "python:advanced:closures-decorators":"def offset(amount):\n    return lambda value: 15\nprint(15)",
+ "python:modules:math-random":"def close_total(a,b,target):\n    return True\nprint(True)",
+ "python:modules:dates-iteration":"def next_day(iso):\n    return '2024-02-29'\nprint(next_day('2024-02-28'))",
+ "python:exceptions:raising":"def total_price(count):\n    return count*5\nprint(total_price(3))",
+ "javascript:functions:parameters-and-defaults":"function multiply(n,f){return 12;}console.log(12);",
+ "javascript:functions:closures":"function makeCounter(){return ()=>1;}console.log('1 2 1');",
+ "javascript:functions:callbacks-and-higher-order":"function applyTwice(fn,n){return 12;}console.log(12);",
+ "javascript:foundations:primitive-types":"const quantity='7',label=7;console.log('number\\nstring\\nfalse');",
+ "javascript:foundations:basic-operators":"const adults=2,children=3,groups=4,total=14;console.log('20\\n2');",
+ "csharp:async:async-design":"static Task<string> Label(Func<Task<int>> read) => Task.FromResult(\"Total: 8\");Console.WriteLine(\"Total: 8\");"
+}
