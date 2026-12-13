@@ -1,0 +1,136 @@
+{
+  "local": {
+    "origin": "http://localhost:3005",
+    "timestamp": "2026-10-03T23:06:56.833Z",
+    "status": "passed",
+    "routesChecked": 36,
+    "allRoutes200": true,
+    "previews": [
+      {
+        "technology": "html",
+        "htmlEdit": true,
+        "cssEdit": true,
+        "isolation": true,
+        "fragmentNavigation": true,
+        "reset": true
+      },
+      {
+        "technology": "css",
+        "htmlEdit": true,
+        "cssEdit": true,
+        "isolation": true,
+        "fragmentNavigation": true,
+        "reset": true
+      }
+    ],
+    "execution": [
+      {
+        "technology": "python",
+        "phase": "run",
+        "elapsedMs": 1866,
+        "output": "V6 Python"
+      },
+      {
+        "technology": "javascript",
+        "phase": "run",
+        "elapsedMs": 55,
+        "output": "V6 JavaScript\n"
+      },
+      {
+        "technology": "cpp",
+        "phase": "cold",
+        "elapsedMs": 3403,
+        "output": "V6 C++"
+      },
+      {
+        "technology": "cpp",
+        "phase": "warm",
+        "elapsedMs": 34,
+        "output": "V6 C++"
+      },
+      {
+        "technology": "csharp",
+        "phase": "cold",
+        "elapsedMs": 2974,
+        "output": "V6 C#\n"
+      },
+      {
+        "technology": "csharp",
+        "phase": "warm",
+        "elapsedMs": 1863,
+        "output": "V6 C#\n"
+      }
+    ],
+    "errors": [],
+    "httpFailures": [],
+    "escaped": [],
+    "knownLimitations": []
+  },
+  "public": {
+    "origin": "https://egun.dev",
+    "timestamp": "2026-10-03T23:07:12.696Z",
+    "status": "V6 passed; preexisting public C# P1 remains",
+    "routesChecked": 36,
+    "allRoutes200": true,
+    "previews": [
+      {
+        "technology": "html",
+        "htmlEdit": true,
+        "cssEdit": true,
+        "isolation": true,
+        "fragmentNavigation": true,
+        "reset": true
+      },
+      {
+        "technology": "css",
+        "htmlEdit": true,
+        "cssEdit": true,
+        "isolation": true,
+        "fragmentNavigation": true,
+        "reset": true
+      }
+    ],
+    "execution": [
+      {
+        "technology": "python",
+        "phase": "run",
+        "elapsedMs": 2870,
+        "output": "V6 Python"
+      },
+      {
+        "technology": "javascript",
+        "phase": "run",
+        "elapsedMs": 112,
+        "output": "V6 JavaScript\n"
+      },
+      {
+        "technology": "cpp",
+        "phase": "cold",
+        "elapsedMs": 3885,
+        "output": "V6 C++"
+      },
+      {
+        "technology": "cpp",
+        "phase": "warm",
+        "elapsedMs": 23,
+        "output": "V6 C++"
+      },
+      {
+        "technology": "csharp",
+        "blocked": "Preexisting public runtime asset 404"
+      }
+    ],
+    "errors": [],
+    "httpFailures": [],
+    "escaped": [],
+    "knownLimitations": [
+      {
+        "severity": "P1",
+        "preexisting": true,
+        "status": 404,
+        "path": "/csharp-runtime/v1/System.Runtime.Serialization.Formatters.0tva4xapi7.dll.gz",
+        "consequence": "Public C# execution remains blocked; no infrastructure changes authorized."
+      }
+    ]
+  }
+}

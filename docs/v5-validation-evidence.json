@@ -1,0 +1,420 @@
+{
+  "local": {
+    "origin": "http://localhost:3005",
+    "timestamp": "2026-10-03T21:22:53.842Z",
+    "results": [
+      {
+        "route": "",
+        "status": 200
+      },
+      {
+        "route": "/explore",
+        "status": 200
+      },
+      {
+        "route": "/learn",
+        "status": 200
+      },
+      {
+        "route": "/compare",
+        "status": 200
+      },
+      {
+        "route": "/methods/list/append",
+        "status": 200
+      },
+      {
+        "route": "/cpp",
+        "status": 200
+      },
+      {
+        "route": "/cpp/explore",
+        "status": 200
+      },
+      {
+        "route": "/cpp/learn",
+        "status": 200
+      },
+      {
+        "route": "/cpp/compare",
+        "status": 200
+      },
+      {
+        "route": "/cpp/vector/push_back",
+        "status": 200
+      },
+      {
+        "route": "/javascript",
+        "status": 200
+      },
+      {
+        "route": "/javascript/explore",
+        "status": 200
+      },
+      {
+        "route": "/javascript/learn",
+        "status": 200
+      },
+      {
+        "route": "/javascript/compare",
+        "status": 200
+      },
+      {
+        "route": "/javascript/object/fromEntries",
+        "status": 200
+      },
+      {
+        "route": "/csharp",
+        "status": 200
+      },
+      {
+        "route": "/csharp/explore",
+        "status": 200
+      },
+      {
+        "route": "/csharp/learn",
+        "status": 200
+      },
+      {
+        "route": "/csharp/compare",
+        "status": 200
+      },
+      {
+        "route": "/csharp/dictionary/TryGetValue",
+        "status": 200
+      },
+      {
+        "language": "python",
+        "run": "run",
+        "elapsedMs": 1884,
+        "output": "V5 Python"
+      },
+      {
+        "language": "javascript",
+        "run": "run",
+        "elapsedMs": 68,
+        "output": "V5 JavaScript\n"
+      },
+      {
+        "language": "csharp",
+        "run": "cold",
+        "elapsedMs": 2379,
+        "output": "V5 C#\n"
+      },
+      {
+        "language": "csharp",
+        "run": "warm",
+        "elapsedMs": 1859,
+        "output": "V5 C#\n"
+      },
+      {
+        "language": "csharp",
+        "run": "warm-again",
+        "elapsedMs": 1853,
+        "output": "V5 C#\n"
+      },
+      {
+        "language": "cpp",
+        "run": "cold",
+        "elapsedMs": 3384,
+        "output": "V5 C++"
+      },
+      {
+        "language": "cpp",
+        "run": "warm",
+        "elapsedMs": 20,
+        "output": "V5 C++"
+      },
+      {
+        "language": "cpp",
+        "run": "warm-again",
+        "elapsedMs": 23,
+        "output": "V5 C++"
+      }
+    ],
+    "csharpTelemetry": [
+      {
+        "type": "phase",
+        "phase": "loading",
+        "ms": 11
+      },
+      {
+        "type": "ready",
+        "version": ".NET 10.0.12; Roslyn 5.9.0.0",
+        "downloadedBytes": 22574223,
+        "cachedBytes": 0,
+        "ms": 708
+      },
+      {
+        "type": "phase",
+        "phase": "compiling",
+        "ms": 712
+      },
+      {
+        "type": "phase",
+        "phase": "running",
+        "ms": 1769
+      },
+      {
+        "type": "result",
+        "result": {
+          "stdout": "V5 C#\n",
+          "stderr": "",
+          "diagnostics": "",
+          "error": "",
+          "compiled": true,
+          "truncated": false
+        },
+        "ms": 1928
+      },
+      {
+        "type": "phase",
+        "phase": "loading",
+        "ms": 7
+      },
+      {
+        "type": "ready",
+        "version": ".NET 10.0.12; Roslyn 5.9.0.0",
+        "downloadedBytes": 0,
+        "cachedBytes": 22574223,
+        "ms": 437
+      },
+      {
+        "type": "phase",
+        "phase": "compiling",
+        "ms": 442
+      },
+      {
+        "type": "phase",
+        "phase": "running",
+        "ms": 1494
+      },
+      {
+        "type": "result",
+        "result": {
+          "stdout": "V5 C#\n",
+          "stderr": "",
+          "diagnostics": "",
+          "error": "",
+          "compiled": true,
+          "truncated": false
+        },
+        "ms": 1672
+      },
+      {
+        "type": "phase",
+        "phase": "loading",
+        "ms": 8
+      },
+      {
+        "type": "ready",
+        "version": ".NET 10.0.12; Roslyn 5.9.0.0",
+        "downloadedBytes": 0,
+        "cachedBytes": 22574223,
+        "ms": 429
+      },
+      {
+        "type": "phase",
+        "phase": "compiling",
+        "ms": 432
+      },
+      {
+        "type": "phase",
+        "phase": "running",
+        "ms": 1580
+      },
+      {
+        "type": "result",
+        "result": {
+          "stdout": "V5 C#\n",
+          "stderr": "",
+          "diagnostics": "",
+          "error": "",
+          "compiled": true,
+          "truncated": false
+        },
+        "ms": 1756
+      }
+    ],
+    "errors": [],
+    "failures": [],
+    "escaped": []
+  },
+  "public": {
+    "origin": "https://egun.dev",
+    "timestamp": "2026-10-03T21:26:41.302Z",
+    "results": [
+      {
+        "route": "",
+        "status": 200
+      },
+      {
+        "route": "/explore",
+        "status": 200
+      },
+      {
+        "route": "/learn",
+        "status": 200
+      },
+      {
+        "route": "/compare",
+        "status": 200
+      },
+      {
+        "route": "/methods/list/append",
+        "status": 200
+      },
+      {
+        "route": "/cpp",
+        "status": 200
+      },
+      {
+        "route": "/cpp/explore",
+        "status": 200
+      },
+      {
+        "route": "/cpp/learn",
+        "status": 200
+      },
+      {
+        "route": "/cpp/compare",
+        "status": 200
+      },
+      {
+        "route": "/cpp/vector/push_back",
+        "status": 200
+      },
+      {
+        "route": "/javascript",
+        "status": 200
+      },
+      {
+        "route": "/javascript/explore",
+        "status": 200
+      },
+      {
+        "route": "/javascript/learn",
+        "status": 200
+      },
+      {
+        "route": "/javascript/compare",
+        "status": 200
+      },
+      {
+        "route": "/javascript/object/fromEntries",
+        "status": 200
+      },
+      {
+        "route": "/csharp",
+        "status": 200
+      },
+      {
+        "route": "/csharp/explore",
+        "status": 200
+      },
+      {
+        "route": "/csharp/learn",
+        "status": 200
+      },
+      {
+        "route": "/csharp/compare",
+        "status": 200
+      },
+      {
+        "route": "/csharp/dictionary/TryGetValue",
+        "status": 200
+      },
+      {
+        "language": "python",
+        "run": "run",
+        "elapsedMs": 2346,
+        "output": "V5 Python"
+      },
+      {
+        "language": "javascript",
+        "run": "run",
+        "elapsedMs": 125,
+        "output": "V5 JavaScript\n"
+      },
+      {
+        "language": "csharp",
+        "failure": "expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('.csharp-sandbox')\nExpected: \"success\"\nReceived: \"timeout\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('.csharp-sandbox') with timeout 5000ms\n  - waiting for locator('.csharp-sandbox')\n    14 × locator resolved to <div data-status=\"timeout\" class=\"sandbox csharp-sandbox\">…</div>\n       - unexpected value \"timeout\"\n"
+      },
+      {
+        "language": "cpp",
+        "run": "cold",
+        "elapsedMs": 3863,
+        "output": "V5 C++"
+      },
+      {
+        "language": "cpp",
+        "run": "warm",
+        "elapsedMs": 32,
+        "output": "V5 C++"
+      },
+      {
+        "language": "cpp",
+        "run": "warm-again",
+        "elapsedMs": 55,
+        "output": "V5 C++"
+      }
+    ],
+    "csharpTelemetry": [
+      {
+        "type": "phase",
+        "phase": "loading",
+        "ms": 34
+      }
+    ],
+    "errors": [
+      "C# asset download failed: System.Runtime.Serialization.Formatters.0tva4xapi7.dll",
+      "C# asset download failed: System.Runtime.Serialization.Formatters.0tva4xapi7.dll",
+      "C# asset download failed: System.Runtime.Serialization.Formatters.0tva4xapi7.dll",
+      "download 'https://egun.dev/formethods/csharp-runtime/v1/System.Runtime.Serialization.Formatters.0tva4xapi7.dll' for System.Runtime.Serialization.Formatters.0tva4xapi7.dll failed 0 Error: C# asset download failed: System.Runtime.Serialization.Formatters.0tva4xapi7.dll",
+      "download 'https://egun.dev/formethods/csharp-runtime/v1/System.Runtime.Serialization.Formatters.0tva4xapi7.dll' for System.Runtime.Serialization.Formatters.0tva4xapi7.dll failed 0 Error: C# asset download failed: System.Runtime.Serialization.Formatters.0tva4xapi7.dll"
+    ],
+    "failures": [
+      {
+        "status": 404,
+        "url": "https://egun.dev/formethods/csharp-runtime/v1/System.Runtime.Serialization.Formatters.0tva4xapi7.dll.gz"
+      },
+      {
+        "status": 404,
+        "url": "https://egun.dev/formethods/csharp-runtime/v1/System.Runtime.Serialization.Formatters.0tva4xapi7.dll.gz"
+      },
+      {
+        "status": 404,
+        "url": "https://egun.dev/formethods/csharp-runtime/v1/System.Runtime.Serialization.Formatters.0tva4xapi7.dll.gz"
+      }
+    ],
+    "escaped": []
+  },
+  "publicAssetAudit": {
+    "checked": 196,
+    "passed": 195,
+    "failed": [
+      {
+        "name": "System.Runtime.Serialization.Formatters.0tva4xapi7.dll.gz",
+        "status": 404,
+        "bytes": null
+      }
+    ]
+  },
+  "distribution": {
+    "files": 196,
+    "storedBytes": 23089928,
+    "decodedBytes": 54316047
+  },
+  "localColdNetwork": {
+    "uniqueRequests": 193,
+    "binaryRequests": 189,
+    "bodyBytes": 22702760,
+    "headerBytes": 59333,
+    "allRunsBinaryRequests": 189
+  },
+  "playwrightLogTail": [
+    "  ok 49 tests\\search-feedback.spec.ts:3:5 › search highlights accented matches and command menu recovers from empty results (1.1s)",
+    "",
+    "  49 passed (6.9m)"
+  ]
+}
