@@ -1,0 +1,510 @@
+/* Zero-to-Hero Curriculum, Lesson & Automated Practice Styles
+ * Follows modern-web-guidance:
+ * - Native <progress> with appearance: none and separate -webkit-/-moz- rules
+ * - Unitless line-height, rem font sizes, max-width <= 68ch reading measure
+ * - text-wrap: balance on headings, text-wrap: pretty on body paragraphs
+ * - High-contrast primary ink on prose, zero fixed heights on text containers
+ */
+
+.curriculum-learn,
+.curriculum-lesson {
+  --cur-radius: 0.875rem;
+  --cur-radius-sm: 0.5rem;
+  --cur-border: var(--line, rgba(128, 128, 128, 0.22));
+  --cur-surface: var(--surface, var(--card, #ffffff));
+  --cur-surface-soft: var(--surface-soft, rgba(128, 128, 128, 0.06));
+  --cur-ink: var(--ink, var(--fg, #14171a));
+  --cur-muted: var(--muted, #525d69);
+  --cur-accent: var(--accent, #2563eb);
+  --cur-accent-soft: var(--accent-soft, rgba(37, 99, 235, 0.1));
+  --cur-ok: #15803d;
+  --cur-ok-bg: rgba(21, 128, 61, 0.1);
+  --cur-warn: #b45309;
+  --cur-warn-bg: rgba(180, 83, 9, 0.1);
+  --cur-err: #b91c1c;
+  --cur-err-bg: rgba(185, 28, 28, 0.1);
+}
+
+.dark .curriculum-learn,
+.dark .curriculum-lesson {
+  --cur-ok: #6ee7b7;
+  --cur-ok-bg: rgba(110, 231, 183, 0.14);
+  --cur-warn: #fbbf24;
+  --cur-warn-bg: rgba(251, 191, 36, 0.14);
+  --cur-err: #fca5a5;
+  --cur-err-bg: rgba(248, 113, 113, 0.15);
+}
+
+/* Native <progress> styling — appearance: none + separate vendor rules */
+.curriculum-learn progress,
+.curriculum-lesson progress,
+.method-path-context progress {
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  block-size: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--cur-surface-soft);
+  overflow: hidden;
+  display: block;
+}
+
+.curriculum-learn progress::-webkit-progress-bar,
+.curriculum-lesson progress::-webkit-progress-bar,
+.method-path-context progress::-webkit-progress-bar {
+  background-color: var(--cur-surface-soft);
+  border-radius: 999px;
+}
+
+.curriculum-learn progress::-webkit-progress-value,
+.curriculum-lesson progress::-webkit-progress-value,
+.method-path-context progress::-webkit-progress-value {
+  background-color: var(--cur-accent);
+  border-radius: 999px;
+  transition: inline-size 0.25s ease;
+}
+
+.curriculum-learn progress::-moz-progress-bar,
+.curriculum-lesson progress::-moz-progress-bar,
+.method-path-context progress::-moz-progress-bar {
+  background-color: var(--cur-accent);
+  border-radius: 999px;
+}
+
+/* Track Switcher */
+.curriculum-track-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-block: 1.25rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cur-border);
+  border-radius: var(--cur-radius);
+  background: var(--cur-surface);
+}
+
+.curriculum-track-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--cur-surface-soft);
+}
+
+.curriculum-track-pill {
+  border: 0;
+  background: transparent;
+  color: var(--cur-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.curriculum-track-pill[aria-pressed="true"] {
+  background: var(--cur-accent);
+  color: #ffffff;
+}
+
+.dark .curriculum-track-pill[aria-pressed="true"] {
+  color: var(--bg, #0c0f12);
+}
+
+.curriculum-track-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--cur-muted);
+  text-wrap: pretty;
+}
+
+/* Zero-to-Hero Welcome / Resume Hero Card */
+.curriculum-hero-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 1.75rem;
+  padding: 1.35rem 1.5rem;
+  margin-block: 1rem 1.75rem;
+  border: 1px solid var(--cur-border);
+  border-radius: var(--cur-radius);
+  background: linear-gradient(135deg, var(--cur-accent-soft), transparent 65%), var(--cur-surface);
+}
+
+.curriculum-hero-copy {
+  flex: 1 1 20rem;
+  max-inline-size: 62ch;
+}
+
+.curriculum-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cur-accent);
+  background: var(--cur-accent-soft);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-block-end: 0.5rem;
+}
+
+.curriculum-hero-card h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  text-wrap: balance;
+  color: var(--cur-ink);
+}
+
+.curriculum-hero-card p {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--cur-ink);
+  text-wrap: pretty;
+}
+
+.curriculum-hero-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-inline-size: 28rem;
+}
+
+.curriculum-hero-progress-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cur-muted);
+}
+
+.curriculum-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.curriculum-hero-next-title {
+  font-size: 0.85rem;
+  color: var(--cur-muted);
+  max-inline-size: 32ch;
+}
+
+/* Stage Groups */
+.curriculum-stage-group {
+  margin-block-end: 2rem;
+}
+
+.curriculum-stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-block-end: 0.85rem;
+  padding-inline: 0.15rem;
+}
+
+.curriculum-stage-header h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  text-wrap: balance;
+  color: var(--cur-ink);
+}
+
+.curriculum-stage-header p {
+  margin: 0;
+  flex: 1 1 100%;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--cur-muted);
+  max-inline-size: 68ch;
+  text-wrap: pretty;
+}
+
+.curriculum-stage-stat {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--cur-muted);
+}
+
+/* Chapter Progress & Step Cards */
+.learning-section summary .chapter-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  min-inline-size: 5.5rem;
+}
+
+.learning-section summary .chapter-progress {
+  inline-size: 5.5rem;
+  block-size: 0.375rem;
+}
+
+.learning-step-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-end: 0.2rem;
+}
+
+.step-title {
+  font-family: inherit;
+  font-size: 0.975rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--cur-ink);
+}
+
+.curriculum-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--cur-border);
+  background: var(--cur-surface-soft);
+  color: var(--cur-muted);
+}
+
+.curriculum-chip[data-tone="beginner"] {
+  color: var(--cur-ok);
+  background: var(--cur-ok-bg);
+  border-color: transparent;
+}
+
+.curriculum-chip[data-tone="intermediate"] {
+  color: var(--cur-accent);
+  background: var(--cur-accent-soft);
+  border-color: transparent;
+}
+
+.curriculum-chip[data-tone="advanced"] {
+  color: var(--cur-warn);
+  background: var(--cur-warn-bg);
+  border-color: transparent;
+}
+
+.curriculum-chip[data-tone="practiced"] {
+  color: var(--cur-ok);
+  background: var(--cur-ok-bg);
+  border-color: transparent;
+}
+
+/* Lesson Page Typography & Scannability */
+.curriculum-lesson h1,
+.curriculum-lesson h2,
+.curriculum-lesson h3 {
+  text-wrap: balance;
+}
+
+.curriculum-lesson .lesson-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 0.65rem;
+}
+
+.curriculum-lesson .lesson-introduction p,
+.curriculum-lesson .lesson-reading-block p,
+.curriculum-lesson .lesson-reading-block li,
+.curriculum-lesson .gotchas li {
+  color: var(--cur-ink);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-inline-size: 68ch;
+  text-wrap: pretty;
+}
+
+.curriculum-lesson .lesson-reading-block {
+  margin-block: 1.15rem;
+}
+
+.curriculum-lesson .lesson-note {
+  padding: 0.9rem 1.1rem;
+  border-inline-start: 3px solid var(--cur-accent);
+  border-radius: var(--cur-radius-sm);
+  background: var(--cur-accent-soft);
+}
+
+.curriculum-lesson .gotchas {
+  padding: 1rem 1.15rem;
+  border-radius: var(--cur-radius-sm);
+  border: 1px solid var(--cur-border);
+  border-inline-start: 3px solid var(--cur-warn);
+  background: var(--cur-warn-bg);
+  margin-block-start: 1.15rem;
+}
+
+.curriculum-lesson .gotchas h3 {
+  margin-block-start: 0;
+  color: var(--cur-ink);
+}
+
+.curriculum-lesson .lesson-steps {
+  padding-inline-start: 1.35rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.nav-topic-title {
+  font-family: inherit;
+  font-weight: 650;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--cur-ink);
+}
+
+/* Automated Practice Check Banners */
+.practice-validation {
+  margin-block: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.practice-result {
+  border-radius: var(--cur-radius-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.practice-validation[data-practice-status="passed"] .practice-result {
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(21, 128, 61, 0.35);
+  background: var(--cur-ok-bg);
+  color: var(--cur-ink);
+}
+
+.practice-validation[data-practice-status="failed"] .practice-result,
+.practice-validation[data-practice-status="execution-error"] .practice-result {
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(185, 28, 28, 0.35);
+  background: var(--cur-err-bg);
+  color: var(--cur-ink);
+}
+
+.practice-validation[data-practice-status="unsupported"] .practice-result {
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  background: var(--cur-warn-bg);
+  color: var(--cur-ink);
+}
+
+.practice-validation[data-practice-status="running"] .practice-result,
+.practice-validation[data-practice-status="cancelled"] .practice-result {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cur-border);
+  background: var(--cur-surface-soft);
+}
+
+.practice-result > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.975rem;
+  line-height: 1.35;
+}
+
+.practice-validation[data-practice-status="passed"] .practice-result > strong {
+  color: var(--cur-ok);
+}
+
+.practice-validation[data-practice-status="failed"] .practice-result > strong,
+.practice-validation[data-practice-status="execution-error"] .practice-result > strong {
+  color: var(--cur-err);
+}
+
+.practice-validation[data-practice-status="unsupported"] .practice-result > strong {
+  color: var(--cur-warn);
+}
+
+.practice-result > p {
+  margin: 0.4rem 0 0;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.practice-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+
+.practice-diff-box {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--cur-radius-sm);
+  border: 1px solid var(--cur-border);
+  background: var(--cur-surface);
+}
+
+.practice-diff-box span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--cur-muted);
+  margin-block-end: 0.3rem;
+}
+
+.practice-diff-box pre {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.practice-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-start: 0.85rem;
+}
+
+/* Inline Reset Confirmation */
+.curriculum-reset-confirm {
+  margin-block-start: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--cur-radius-sm);
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  background: var(--cur-warn-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.curriculum-reset-confirm p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--cur-ink);
+}
+
+.curriculum-reset-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
