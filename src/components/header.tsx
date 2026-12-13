@@ -3,6 +3,7 @@ import {
   Search,
   ArrowUpRight,
   BookOpen,
+  Coffee,
   Compass,
   Columns2,
   Code2,
@@ -114,9 +115,21 @@ export function Footer() {
           Eren Gün
         </a>
       </span>
-      <a href={language.reference} target="_blank" rel="noopener noreferrer">
-        {language.standard} ↗
-      </a>
+      <div className="footer-links">
+        <a
+          className="footer-support-link"
+          href="https://www.patreon.com/cw/ErenGun/membership"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={ui.buyMeACoffeeAria}
+        >
+          <Coffee size={13} aria-hidden="true" />
+          <span>{ui.buyMeACoffee}</span>
+        </a>
+        <a href={language.reference} target="_blank" rel="noopener noreferrer">
+          {language.standard} ↗
+        </a>
+      </div>
     </footer>
   );
 }

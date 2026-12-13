@@ -70,6 +70,8 @@ export interface SearchUiCopy {
 
   // Nav & Detail polish
   builtBy: string;
+  buyMeACoffee: string;
+  buyMeACoffeeAria: string;
   breadcrumbLabel: string;
   headerFileLabel: string;
   tryCompare: string;
@@ -144,6 +146,8 @@ const copyByLocale: Record<Locale, SearchUiCopy> = {
     homeCaptionUiLanguages: "5 UI languages",
 
     builtBy: "Built by",
+    buyMeACoffee: "Buy me a coffee",
+    buyMeACoffeeAria: "Buy me a coffee on Patreon (opens in a new tab)",
     breadcrumbLabel: "Breadcrumbs",
     headerFileLabel: "Header",
     tryCompare: "Run both side by side",
@@ -223,6 +227,8 @@ const copyByLocale: Record<Locale, SearchUiCopy> = {
     homeCaptionUiLanguages: "5 arayüz dili",
 
     builtBy: "Geliştiren:",
+    buyMeACoffee: "Bana bir kahve ısmarla",
+    buyMeACoffeeAria: "Patreon üzerinden bana bir kahve ısmarla (yeni sekmede açılır)",
     breadcrumbLabel: "Sayfa yolu",
     headerFileLabel: "Başlık dosyası (Header)",
     tryCompare: "İki örneği birlikte çalıştır",
@@ -302,6 +308,8 @@ const copyByLocale: Record<Locale, SearchUiCopy> = {
     homeCaptionUiLanguages: "5 Oberflächensprachen",
 
     builtBy: "Erstellt von",
+    buyMeACoffee: "Spendier mir einen Kaffee",
+    buyMeACoffeeAria: "Spendier mir einen Kaffee auf Patreon (öffnet in einem neuen Tab)",
     breadcrumbLabel: "Brotkrümel",
     headerFileLabel: "Header",
     tryCompare: "Beide direkt ausführen",
@@ -381,6 +389,8 @@ const copyByLocale: Record<Locale, SearchUiCopy> = {
     homeCaptionUiLanguages: "5 langues d’interface",
 
     builtBy: "Créé par",
+    buyMeACoffee: "M'offrir un café",
+    buyMeACoffeeAria: "M'offrir un café sur Patreon (s'ouvre dans un nouvel onglet)",
     breadcrumbLabel: "Fil d’Ariane",
     headerFileLabel: "En-tête (Header)",
     tryCompare: "Exécuter les deux exemples",
@@ -460,6 +470,8 @@ const copyByLocale: Record<Locale, SearchUiCopy> = {
     homeCaptionUiLanguages: "5 idiomas de interfaz",
 
     builtBy: "Creado por",
+    buyMeACoffee: "Invítame a un café",
+    buyMeACoffeeAria: "Invítame a un café en Patreon (se abre en una nueva pestaña)",
     breadcrumbLabel: "Ruta de navegación",
     headerFileLabel: "Cabecera (Header)",
     tryCompare: "Ejecutar ambos ejemplos",
