@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><strong>English</strong> · <a href="README.tr.md">Türkçe</a></p>
+
 # ForMethods
 
 **Interactive programming learning and reference platform for Python 3.12, C++20, JavaScript (ES2024), C# 14 (.NET 10), HTML, and CSS — running 100% in the browser.**
@@ -12,24 +14,54 @@
 </p>
 
 <p>
+  <a href="https://egun.dev/formethods"><img src="https://img.shields.io/badge/Live-egun.dev%2Fformethods-0EA5E9?style=flat-square" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Runtime-WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white" alt="WebAssembly" />
   <img src="https://img.shields.io/badge/Topics-936-10B981?style=flat-square" alt="936 Topics" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-F59E0B?style=flat-square" alt="License: PolyForm Noncommercial 1.0.0" /></a>
-  <a href="https://www.patreon.com/cw/ErenGun/membership"><img src="https://img.shields.io/badge/Patreon-Support_ForMethods-FF424D?style=flat-square&logo=patreon&logoColor=white" alt="Support on Patreon" /></a>
+  <a href="https://www.patreon.com/cw/ErenGun/membership"><img src="https://img.shields.io/badge/Patreon-Buy_Me_a_Coffee-FF424D?style=flat-square&logo=patreon&logoColor=white" alt="Support on Patreon" /></a>
 </p>
+
+<br />
+
+<a href="https://egun.dev/formethods">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/hero-light.png" />
+    <img src="docs/screenshots/hero-dark.png" alt="ForMethods home workspace with 6-technology hub, live preview, and search" width="100%" />
+  </picture>
+</a>
 
 </div>
 
 ---
 
-ForMethods is built with Next.js App Router, React 19, TypeScript, and self-hosted browser-local runtimes, deployed at **[`https://egun.dev/formethods`](https://egun.dev/formethods)**. There are no accounts, backend databases, third-party analytics, or external code-execution/AI services — progress, favorites, history, theme, and language preferences stay locally in the browser (`formethods:v2`).
+ForMethods is built with Next.js App Router, React 19, TypeScript, and self-hosted browser-local runtimes, deployed at **[`https://egun.dev/formethods`](https://egun.dev/formethods)**. There are **no accounts, no backend database, no third-party analytics, and no external execution or AI services** — progress, favorites, history, theme, and language preferences stay locally in the browser (`formethods:v2`).
 
-## Platform Overview
+## Feature Gallery
 
-There are **936 published topics** (524 guided lessons + 412 API/element/property reference pages) plus 30 hub routes across all six technologies:
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/playground-python.png" alt="ForMethods Python playground with live browser-local Pyodide terminal output" width="100%" />
+      <p align="center"><strong>Browser-Local Interactive Terminal</strong><br /><sub>Run Python, C++20, JavaScript, and C# 14 directly inside isolated Web Workers with live 1-by-1 stdin support and zero backend execution.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/web-preview.png" alt="ForMethods CSS and HTML playground with side-by-side syntax editor and sandboxed live preview" width="100%" />
+      <p align="center"><strong>Sandboxed HTML &amp; CSS Live Preview</strong><br /><sub>Edit HTML and CSS side by side with instant rendering inside an opaque, empty-sandbox <code>srcdoc</code> iframe with strict sanitization and CSP.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <img src="docs/screenshots/curriculum-learn.png" alt="ForMethods guided curriculum learning path with structured chapters and progress tracking" width="100%" />
+      <p align="center"><strong>Structured Zero-to-Hero Curriculum</strong><br /><sub>137 chapters, 524 guided lessons, and 412 reference entries with prerequisite flow, practice checks, and local progress persistence.</sub></p>
+    </td>
+  </tr>
+</table>
+
+## Six Technologies, One Unified Workspace
 
 | Technology | Standard / Target | Chapters | Guided Lessons | Reference Entries | Total Topics | Browser Runtime |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -41,63 +73,47 @@ There are **936 published topics** (524 guided lessons + 412 API/element/propert
 | **CSS** | Modern CSS | 17 | 87 | 57 | 144 | Sandboxed `srcdoc` HTML/CSS live preview iframe |
 | **Total** | **6 technologies** | **137** | **524** | **412** | **936** | **100% browser-local** |
 
-Every technology shares the same structured workspace under `/formethods`:
+### Core Highlights
 
-- **Home** (`/`, `/cpp`, `/javascript`, `/csharp`, `/html`, `/css`): task search, guided entry points, category discovery, and recent activity.
-- **Learn** (`.../learn`): ordered zero-to-hero curriculum chapters with progress tracking and prerequisites.
-- **Explore** (`.../explore`): ranked bilingual/multilingual search, category and filter chips, and saved items.
-- **Compare** (`.../compare`): side-by-side behavioral comparisons with runnable examples or live previews.
-- **Playground** (`.../playground`): interactive multi-file / starter sandbox with live terminal or HTML/CSS live preview.
-- **Lessons & Reference Detail** (`/lessons/[slug]`, `/methods/[category]/[methodName]`, `/[tech]/lessons/[slug]`, `/[tech]/[category]/[slug]`): statically generated pages with runnable examples, practice exercises, related topics, and escaped JSON-LD structured data.
-
-## Browser-Local Runtimes & Interactive Terminal
-
-- **Universal Interactive Terminal (Python, C++, JavaScript, C#)**: All four programming languages run completely client-side inside disposable Web Workers and support live 1-by-1 interactive terminal input (`input()`, `std::cin` / `std::getline`, `readline()` / `prompt()`, `Console.ReadLine()`) with automatic non-JSPI fallback, plus an optional predefined stdin drawer for batch input and automated practice checks.
-- **Sandboxed Web Preview (HTML & CSS)**: Shared HTML + CSS editor with debounced rendering inside an opaque, empty-sandbox `srcdoc` iframe (`sandbox=""`) with strict sanitization and CSP (scripts, external requests, nested frames, and form submissions are blocked).
-- **Worker Isolation & Caching**: Each runtime Worker is served with strict `Content-Security-Policy` headers in `next.config.ts`. Pinned runtime asset directories (`/pyodide/v0.27.7/`, `/cpp-runtime/v0.3.0/`, `/cpp-input/v1/`, `/csharp-runtime/v1/`) and hashed C++ worker bundles (`/cpp-worker-<hash>.js`) are served with `Cache-Control: public, max-age=31536000, immutable`.
-- **Self-Hosted Assets**: `next.config.ts` automatically verifies SHA-256 hashes and copies pinned Python (`node_modules/pyodide`), C++ (`node_modules/@live-codes/clang-wasm`), and C# (`runtime/csharp/distribution/v1/`) runtime assets into ignored `public/` subdirectories on `dev`, `build`, and `start`. Normal builds require no `.NET` SDK or native C++ compiler; rebuilding the C# WebAssembly distribution from source is documented in [runtime/csharp/README.md](runtime/csharp/README.md). See also [docs/cpp-runtime.md](docs/cpp-runtime.md), [docs/javascript-runtime.md](docs/javascript-runtime.md), and [docs/csharp-runtime.md](docs/csharp-runtime.md).
-
-## Localization
-
-- **5 Interface & Python Languages**: English (`en`), Turkish (`tr`), German (`de`), French (`fr`), and Spanish (`es`).
-- **EN/TR Curriculum Across All 6 Technologies**: C++, JavaScript, C#, HTML, and CSS include complete English and Turkish educational content, with an explicit English fallback notice when viewing in German, French, or Spanish.
-- **Stable URLs**: Routes are unprefixed by locale (`https://egun.dev/formethods/...`), render English on the server for crawlability, and apply the saved browser language after hydration.
+- **Consistent 6-Surface Workspace**: Every technology provides **Home** (`/`, `/cpp`, `/javascript`, `/csharp`, `/html`, `/css`), **Learn** (`.../learn`), **Explore** (`.../explore`), **Compare** (`.../compare`), **Playground** (`.../playground`), and statically generated **Lesson & Reference Detail** pages.
+- **Universal Interactive Terminal**: Supports live interactive input (`input()`, `std::cin` / `std::getline`, `readline()` / `prompt()`, `Console.ReadLine()`) with automatic non-JSPI fallback, plus an optional predefined stdin drawer for batch testing and practice verification.
+- **Multilingual Experience**: **5 UI & Python languages** (English, Turkish, German, French, Spanish) and complete **English + Turkish curricula** across all 6 technologies, served on clean unprefixed URLs with automatic browser language detection on first visit.
+- **Self-Hosted Immutable Runtimes**: `next.config.ts` SHA-256-verifies and copies pinned Pyodide, Clang/WASI, and `.NET 10 / Roslyn` runtime assets into ignored `public/` paths with 1-year immutable caching (`Cache-Control: public, max-age=31536000, immutable`).
 
 ## Security & Isolation
 
 All learner code runs strictly client-side — never on the server and never on the main document thread:
 
-- **Web Worker isolation & CSP**: Python, C++, JavaScript, and C# execute inside disposable browser Web Workers with global/prototype lockdown, strict `Content-Security-Policy` headers, bounded I/O limits, and execution timeouts.
-- **Sandboxed HTML/CSS preview**: Live HTML and CSS previews are sanitized against DOM clobbering, MathML/SVG mXSS, and CSS parser desyncs before rendering inside an opaque, empty-sandbox `srcdoc` `<iframe>` (`sandbox=""`) with scripts, external requests, nested frames, and form submissions blocked.
-- **Asset integrity & security headers**: Pinned WebAssembly runtime packages are self-hosted, symlink-checked, and SHA-256 verified before use. Page routes enforce CSP, COOP, CORP, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and escaped JSON-LD serialization.
+- **Web Worker Isolation & CSP**: Python, C++, JavaScript, and C# execute inside disposable browser Web Workers with global/prototype lockdown, strict `Content-Security-Policy` headers, bounded I/O limits, and execution timeouts.
+- **Sandboxed HTML & CSS Preview**: Live previews are sanitized against DOM clobbering, MathML/SVG mXSS, and CSS parser desyncs before rendering inside an opaque `sandbox=""` `srcdoc` `<iframe>` with scripts, external requests, nested frames, and form submissions blocked.
+- **Integrity & Headers**: Pinned WebAssembly runtimes are self-hosted, symlink-checked, and SHA-256 verified both at build time and on Worker Cache Storage read. Page routes enforce CSP, COOP, CORP, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and escaped JSON-LD serialization.
 
-See [SECURITY.md](SECURITY.md) for the full threat model, supported versions, and private vulnerability reporting instructions.
+Read **[SECURITY.md](SECURITY.md)** for the full threat model, supported versions, and private vulnerability reporting instructions.
 
-## Local Development
+## Developer & Deployment Guide
+
+<details>
+<summary><strong>Local Development &amp; Self-Hosted Assets</strong></summary>
+
+<br />
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000/formethods` (or run `npm run dev -- --port 3005` for `http://localhost:3005/formethods`). `predev` and `prebuild` automatically run `npm run curriculum:generate && npm run test:curriculum`.
+Open `http://localhost:3000/formethods` (or run `npm run dev -- --port 3005` for `http://localhost:3005/formethods`).
 
-## Build & Deployment (`https://egun.dev/formethods`)
+- `predev` and `prebuild` automatically run `npm run curriculum:generate && npm run test:curriculum`.
+- `next.config.ts` verifies SHA-256 hashes and copies pinned Python (`node_modules/pyodide`), C++ (`node_modules/@live-codes/clang-wasm`), and C# (`runtime/csharp/distribution/v1/`) runtime assets into gitignored `public/` subdirectories.
+- Normal development and builds require **no `.NET` SDK or native C++ compiler**. Rebuilding the C# host from source is documented in [runtime/csharp/README.md](runtime/csharp/README.md). See also [docs/cpp-runtime.md](docs/cpp-runtime.md), [docs/javascript-runtime.md](docs/javascript-runtime.md), and [docs/csharp-runtime.md](docs/csharp-runtime.md).
 
-```sh
-npm ci
-npm run build
-npm start -- --hostname 127.0.0.1 --port 3005
-```
+</details>
 
-Key deployment requirements (see [docs/deployment.md](docs/deployment.md) for full reverse-proxy details):
+<details>
+<summary><strong>Validation, Security Regression Checks &amp; Testing</strong></summary>
 
-- **`basePath` is `/formethods`** (`src/lib/base-path.ts`), compiled at build time. Proxy both `/formethods` and `/formethods/*` without stripping or duplicating the prefix.
-- **Deploy generated assets together**: Ship `.next/`, `public/` (including `public/pyodide/`, `public/cpp-runtime/`, `public/cpp-input/`, `public/csharp-runtime/`, and `public/*-worker*.js`), `runtime/csharp/distribution/v1/`, and production `node_modules/`.
-- **Preserve headers**: Keep Next.js `Content-Type`, `Cache-Control`, `Vary`, and page/Worker `Content-Security-Policy` headers intact. Serve stored `.gz` compiler assets as opaque bytes without adding HTTP `Content-Encoding: gzip`.
-- **SEO & Subpath Sitemap**: The app generates `/formethods/robots.txt`, `/formethods/sitemap.xml` (966 URLs), `/formethods/manifest.webmanifest`, `/formethods/opengraph-image`, and `/formethods/apple-icon`. Because crawlers check domain-root `https://egun.dev/robots.txt`, ensure the root host's `robots.txt` references `Sitemap: https://egun.dev/formethods/sitemap.xml` (or submit the sitemap directly in Search Console).
-
-## Validation & Testing
+<br />
 
 ```sh
 # Type checking, linting & security regressions
@@ -105,7 +121,7 @@ npx tsc --noEmit
 npm run lint -- --no-cache
 npm run test:security
 
-# Curriculum & catalog validators
+# Curriculum, catalog & live-preview validators
 npm run curriculum:generate
 npm run test:curriculum
 npm run test:curriculum-performance
@@ -123,17 +139,35 @@ npm run build
 npm run test:e2e
 ```
 
-Playwright tests run against a built production server (override the target port with `TEST_BASE_URL=http://127.0.0.1:3006/formethods` when port `3005` is already in use).
+Playwright tests run against a built production server (override the port with `TEST_BASE_URL=http://127.0.0.1:3006/formethods` if port `3005` is busy).
 
-Additional architecture and validation documentation is available in [`docs/`](docs/), including [docs/deployment.md](docs/deployment.md), [docs/curriculum.md](docs/curriculum.md), and [docs/v7-performance.md](docs/v7-performance.md).
+</details>
 
-## Contributing
+<details>
+<summary><strong>Production Build &amp; Deployment (<code>https://egun.dev/formethods</code>)</strong></summary>
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, required validation commands, code style conventions, and the pull request checklist.
+<br />
+
+```sh
+npm ci
+npm run build
+npm start -- --hostname 127.0.0.1 --port 3005
+```
+
+Key deployment requirements (see [docs/deployment.md](docs/deployment.md) for full reverse-proxy guidance):
+
+- **`basePath` is `/formethods`** (`src/lib/base-path.ts`), compiled at build time. Proxy both `/formethods` and `/formethods/*` without stripping or duplicating the prefix.
+- **Deploy generated assets together**: Ship `.next/`, `public/` (including `public/pyodide/`, `public/cpp-runtime/`, `public/cpp-input/`, `public/csharp-runtime/`, and `public/*-worker*.js`), `runtime/csharp/distribution/v1/`, and production `node_modules/`.
+- **Preserve headers**: Keep Next.js `Content-Type`, `Cache-Control`, `Vary`, and page/Worker `Content-Security-Policy` headers intact. Serve stored `.gz` compiler assets as opaque bytes without adding HTTP `Content-Encoding: gzip`.
+- **SEO & Subpath Sitemap**: Generates `/formethods/robots.txt`, `/formethods/sitemap.xml` (966 URLs), `/formethods/manifest.webmanifest`, `/formethods/opengraph-image`, and `/formethods/apple-icon`. Reference `Sitemap: https://egun.dev/formethods/sitemap.xml` from the root domain's `robots.txt` or submit directly in Search Console.
+
+</details>
+
+Additional architecture and validation documentation lives in [`docs/`](docs/), including [docs/deployment.md](docs/deployment.md), [docs/curriculum.md](docs/curriculum.md), and [docs/v7-performance.md](docs/v7-performance.md). Contributions are welcome — see **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
 ## Support / Buy Me a Coffee
 
-ForMethods is free to use for learning, teaching, and personal study — with zero ads, zero paywalls, and zero tracking. If ForMethods helped you learn or you want to support ongoing curriculum and runtime development, you can buy me a coffee on Patreon:
+ForMethods is free for learning, teaching, and personal study — with zero ads, zero paywalls, and zero tracking. If ForMethods helped you learn or you'd like to support ongoing curriculum and runtime development, you can buy me a coffee on Patreon:
 
 <p>
   <a href="https://www.patreon.com/cw/ErenGun/membership">
