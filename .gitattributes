@@ -1,0 +1,4 @@
+# Preserve exact byte-for-byte contents of SHA-256 / integrity-verified runtime
+# assets across Windows, macOS, and Linux clones regardless of core.autocrlf.
+runtime/csharp/distribution/** binary
+public/cpp-input/** binary

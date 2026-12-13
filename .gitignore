@@ -10,8 +10,22 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# testing & local tooling
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/.tools/
+/docs/evidence/
+
+# generated browser runtime assets (copied/verified on dev, build, and start)
+/public/pyodide/
+/public/cpp-runtime/
+/public/csharp-runtime/
+public/cpp-worker-*.js
+/runtime/csharp/bin/
+/runtime/csharp/obj/
 
 # next.js
 /.next/
@@ -20,18 +34,31 @@
 # production
 /build
 
-# misc
+# misc, editors & OS junk
 .DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 *.pem
+/.vscode/
+/.idea/
+*.swp
+*.swo
+*~
 
-# debug
+# debug & logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (allow example templates only)
 .env*
+!.env.example
 
 # vercel
 .vercel
