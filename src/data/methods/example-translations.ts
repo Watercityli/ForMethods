@@ -1,0 +1,91 @@
+export const exampleLabels: Record<string, string> = {
+  "Add a task": "Görev ekle",
+  "Nested list behavior": "İç içe liste",
+  "Build results in a loop": "Döngüde sonuç biriktir",
+  "Sort scores": "Puanları sırala",
+  "Custom sort key": "Özel sıralama anahtarı",
+  "Add search results": "Arama sonuçlarını ekle",
+  "Insert a priority task": "Öncelikli görev ekle",
+  "Remove a completed task": "Tamamlanan görevi sil",
+  "Missing values raise": "Değer yoksa hata oluşur",
+  "Process the latest task": "Son görevi işle",
+  "Clear shared state": "Paylaşılan nesneyi temizle",
+  "Find a position": "Konumu bul",
+  "Count duplicates": "Tekrarları say",
+  "Reverse in place": "Yerinde ters çevir",
+  "Copy the container": "Koleksiyonu kopyala",
+  "Read optional profile data": "İsteğe bağlı profil verisini oku",
+  "Missing vs None": "Eksik anahtar ve None",
+  "Optional profile data": "İsteğe bağlı alan",
+  "Read profile fields": "Profil alanlarını oku",
+  "Review inventory counts": "Stok sayılarını incele",
+  "Print product details": "Ürün bilgilerini yazdır",
+  "Update a user profile": "Profili güncelle",
+  "Group topics by language": "Konuları dile göre grupla",
+  "Remove a key safely": "Anahtarı güvenle sil",
+  "Consume entries": "Kayıtları sırayla al",
+  "Clear shared mapping": "Paylaşılan sözlüğü temizle",
+  "Copy a mapping": "Sözlüğü kopyala",
+  "Split a message into words": "Mesajı sözcüklere ayır",
+  "Read comma-separated values": "Virgülle ayrılmış değerleri oku",
+  "Clean user input": "Kullanıcı girdisini temizle",
+  "Clean a pasted line": "Yapıştırılan satırı temizle",
+  "Clean a line ending": "Satır sonunu temizle",
+  "Normalize a username": "Kullanıcı adını dönüştür",
+  "Format a status label": "Durum etiketini biçimlendir",
+  "Format a label": "Etiketi biçimlendir",
+  "Capitalize a sentence": "İlk harfi büyüt",
+  "Update a message": "Mesajı güncelle",
+  "Search a message": "Mesajda ara",
+  "Require a marker": "Ayırıcının konumunu bul",
+  "Count a token": "Tekrarları say",
+  "Check a prefix": "Ön eki denetle",
+  "Check a file type": "Dosya türünü denetle",
+  "Build a sentence": "Cümle oluştur",
+  "Parse a key-value pair": "Anahtar-değer çiftini ayır",
+  "Collect unique tags": "Benzersiz etiketleri topla",
+  "Revoke a permission": "İzni kaldır",
+  "Remove an optional tag": "İsteğe bağlı etiketi sil",
+  "Process one pending item": "Bekleyen bir işi al",
+  "Copy before changing": "Değiştirmeden önce kopyala",
+  "Merge user interests": "İlgi alanlarını birleştir",
+  "Combine course topics": "Ders konularını birleştir",
+  "Find common students": "Ortak öğrencileri bul",
+  "Find unfinished tasks": "Bitmemiş görevleri bul",
+  "Check required permissions": "Gerekli izinleri denetle",
+  "Check granted permissions": "Verilen izinleri denetle",
+  "Check for conflicts": "Çakışmaları denetle",
+  "Count a value": "Bir değeri say",
+  "Find a tuple position": "Tuple içinde konum bul",
+  "Try a small example": "Kısa bir örnek dene",
+  "Compare two groups": "İki grubu karşılaştır",
+  "Initialize scores": "Puanları başlat",
+};
+export const exampleExplanations: Record<string, string> = {
+  "Add a task":
+    "append yeni görevi listenin sonuna tek bir eleman olarak ekler.",
+  "Nested list behavior":
+    "[3, 4] açılmaz; listenin içinde tek bir eleman olur.",
+  "Build results in a loop":
+    "Her döngü adımında hesaplanan değer, sonuç listesine bir kez eklenir.",
+  "Sort scores":
+    "Aynı liste küçükten büyüğe sıralanır; yeni bir liste oluşturulmaz.",
+  "Custom sort key":
+    "Önce azalan puana, sonra ada göre sıralanır. Anahtarları eşit olan kayıtların sırası korunur.",
+  "Read optional profile data":
+    "email alanı bulunmadığı için varsayılan metin döner; sözlüğe kayıt eklenmez.",
+  "Missing vs None":
+    "Benzersiz sentinel nesnesi, kayıtlı None ile bulunmayan anahtarı ayırır.",
+  "Optional profile data":
+    "İsteğe bağlı email alanı bulunmayınca KeyError yerine varsayılan döner.",
+  "Split a message into words":
+    "Ardışık boşluklar tek ayırıcı gibi işlenir; boş parçalar atılır.",
+  "Read comma-separated values":
+    "Virgül ile ayrılan üç parça üç değişkene açılır. Gerçek CSV verisinde tırnaklar için csv modülünü kullanın.",
+  "Copy the container":
+    "Dış liste yenidir; iç listeler ortak olduğu için iki çıktıda da 9 görünür.",
+  "Copy a mapping":
+    "Sözlükler farklıdır ama items anahtarındaki liste paylaşılır; iki çıktıda da 2 görünür.",
+  "Missing values raise":
+    "archived listede olmadığı için ValueError yakalanır; liste değişmez.",
+};
